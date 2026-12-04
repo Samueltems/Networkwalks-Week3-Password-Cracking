@@ -1,41 +1,79 @@
 # Networkwalks Cybersecurity Internship - Week 3
-## Password Cracking with John the Ripper & Networkwalks Tools
+
+## Password Cracking with John the Ripper and Networkwalks Tools
 
 **Pentester:** Olawoyin Samuel  
 **Batch:** B084  
-**Date:** November 2026
+**Date:** [Your Submission Date]
 
 ---
 
 ## Overview
-This repository contains the deliverables for Week 3 of the Networkwalks Cybersecurity Internship. The objective was to crack the password of a protected PDF file (`My Locked PDF1.pdf`) using two methods: the Networkwalks online tools and John the Ripper (JTR).
 
-All activities were performed within the authorized scope of the Networkwalks Letter of Authorization. This is for educational purposes only.
+This week focused on password cracking—recovering passwords from encrypted files. The target was `My Locked PDF1.pdf`, a password-protected PDF. I used two methods: Networkwalks online tools (PM2) and John the Ripper (PM1).
 
----
-
-## Tools Used
-- **Networkwalks Hash Calculator** — Extracted the `$pdf$` hash from the PDF.
-- **Networkwalks Password Cracker** — Cracked the hash using dictionary attacks.
-- **John the Ripper (JTR) + rockyou.txt** — Local cracking.
-- **Kali Linux** — Terminal environment.
+The lab explicitly warned: *"Do not assume a single approach will work for all 3 files."* That warning proved accurate, as I had to pivot my approach mid-lab.
 
 ---
 
-## Methodology
+## W3-PM2: Networkwalks Online Tools
 
-### W3-PM2: Networkwalks Tools
+**Tool:** Networkwalks Hash Calculator + Password Cracker
+
+**Process:**
 1. Uploaded `My Locked PDF1.pdf` to the Hash Calculator.
 2. Extracted the `$pdf$` hash.
 3. Pasted the hash into the Password Cracker.
-4. **First attempt:** Used the built-in 100-password list. Result: `ACCESS DENIED`. The password was not in the list.
-5. **Second attempt:** Pivoted to a larger wordlist (`rockyou.txt`). Result: `Password Cracked Successfully`.
-6. **Cracked Password:** `good-luck`
 
-**Evidence:** `W3-PM2_Cracked.png`, `W3-PM2_Opened_PDF.png`
+**First Attempt (Failed):**
+The built-in wordlist (100 passwords) returned "ACCESS DENIED." The password was not in the list.
 
-### W3-PM1: John the Ripper (JTR)
+**Second Attempt (Successful):**
+I pivoted to a larger wordlist. The Password Cracker successfully cracked the hash.
+
+**Result:** `good-luck`
+
+---
+
+## W3-PM1: John the Ripper
+
+**Tool:** John the Ripper + rockyou.txt
+
+**Process:**
 1. Saved the extracted hash to `hash1.txt`.
-2. Ran JTR with the rockyou wordlist:
+2. Ran:
    ```bash
    john --wordlist=/usr/share/wordlists/rockyou.txt hash1.txt
+   ```
+3. John cracked the hash in 7 seconds.
+
+**Result:** `good-luck`
+
+**Verification:** Opened `My Locked PDF1.pdf` with `good-luck`. Successfully decrypted the file.
+
+---
+
+## Lessons Learned
+
+**1. Wordlist selection matters.**
+The built-in 100-password list failed. `rockyou.txt` succeeded. A dictionary attack is only as effective as the wordlist used.
+
+**2. Verify the crack.**
+Do not assume a cracked password is correct. Always open the file to confirm.
+
+**3. Document the friction.**
+The "ACCESS DENIED" error was not a failure—it was a data point. It told me the password was not common. That informed my pivot to a larger wordlist.
+
+---
+
+## Files in This Repository
+
+| File | Description |
+|------|-------------|
+| John the Ripper showing `good-luck` |
+| `W3-PM2_Cracker_Cracked.png` | Networkwalks Password Cracker showing `hash values` |
+| `Opened_PDF.png` | Decrypted PDF contents |
+
+---
+
+**- End of README -**
