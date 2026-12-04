@@ -69,10 +69,10 @@ The "ACCESS DENIED" error was not a failure—it was a data point. It told me th
 
 | File | Description |
 |------|-------------|
-| John the Ripper showing `good-luck` |
+| John the Ripper | showing `good-luck` |
 | `W3-PM2_Cracker_Cracked.png` | Networkwalks Password Cracker showing `hash values` |
 | `Opened_PDF.png` | Decrypted PDF contents |
 
 ---
 
-**- End of README -**
+**- THE END -**
