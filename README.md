@@ -4,7 +4,6 @@
 
 **Pentester:** Olawoyin Samuel  
 **Batch:** B084  
-**Date:** [Your Submission Date]
 
 ---
 
